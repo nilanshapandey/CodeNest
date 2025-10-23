@@ -1,0 +1,83 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="content">
+  <div class="container-fluid mt-3">
+    <div class="row">
+      <div class="col-12">
+        <div class="card card-primary">
+          <div class="card-header">
+            <h3 class="card-title">📩 Submit a Query</h3>
+          </div>
+
+          <form method="POST">
+            {% csrf_token %}
+            <div class="card-body">
+              {% for field in form %}
+                <div class="form-group">
+                  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                  {{ field }}
+                  {% if field.errors %}
+                    <div class="text-danger small">{{ field.errors|striptags }}</div>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+
+            <div class="card-footer">
+              <button type="submit" class="btn btn-success">
+                <i class="fas fa-paper-plane"></i> Submit Query
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% if queries %}
+<div class="card mt-4">
+  <div class="card-header bg-info">
+    <h3 class="card-title">📜 Your Submitted Queries</h3>
+  </div>
+  <div class="card-body table-responsive p-0">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>S.No.</th>
+          <th>Type</th>
+          <th>Subject</th>
+          <th>Status</th>
+          <th>Submitted</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for q in queries %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ q.get_query_type_display }}</td>
+          <td>{{ q.subject }}</td>
+          <td>
+            <span class="badge 
+              {% if q.status == 'Pending' %}badge-warning
+              {% elif q.status == 'Resolved' %}badge-success
+              {% elif q.status == 'Rejected' %}badge-danger
+              {% else %}badge-info{% endif %}
+            ">{{ q.status }}</span>
+          </td>
+          <td>{{ q.created_at|date:"M d, Y H:i" }}</td>
+          <td>
+            <a href="{% url 'query_detail' q.id %}" class="btn btn-sm btn-primary">
+              <i class="fas fa-eye"></i> View
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+
+{% endblock %}

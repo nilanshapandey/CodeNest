@@ -1,0 +1,79 @@
+{% extends 'core/base.html' %}
+{% block title %}🏆 Top Coders{% endblock %}
+{% block page_title %}🏆 Top Coders Leaderboard{% endblock %}
+
+{% block content %}
+<section class="content">
+  <div class="container-fluid mt-4">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="card card-primary card-outline shadow-lg">
+          <div class="card-header bg-gradient-primary text-white d-flex align-items-center">
+            <h5 class="mb-0"><i class="fas fa-crown mr-2"></i>Top Coders of Code Nest</h5>
+            <span class="ml-auto badge badge-pill badge-primary px-3 py-2"><i class="fas fa-trophy mr-1"></i> Leaderboard</span>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover table-striped table-bordered mb-0 align-middle">
+                <thead class="thead-light bg-light">
+                  <tr>
+                    <th style="width: 60px;">#</th>
+                    <th><i class="fas fa-user mr-1"></i>Student</th>
+                    <th><i class="fas fa-envelope mr-1"></i>Email</th>
+                    <th><i class="fas fa-check-circle mr-1"></i>Approved Projects</th>
+                    <th><i class="fas fa-award mr-1"></i>Badge</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for student in top_students %}
+                  <tr class="{% if forloop.first %}table-success font-weight-bold{% elif forloop.counter == 2 %}table-warning font-weight-bold{% elif forloop.counter == 3 %}table-info font-weight-bold{% endif %}">
+                    <td class="text-center align-middle">
+                      {% if forloop.counter == 1 %}
+                        <i class="fas fa-crown text-warning fa-lg" title="Top 1"></i>
+                      {% elif forloop.counter == 2 %}
+                        <i class="fas fa-medal text-secondary fa-lg" title="Top 2"></i>
+                      {% elif forloop.counter == 3 %}
+                        <i class="fas fa-medal text-brown fa-lg" style="color:#cd7f32;" title="Top 3"></i>
+                      {% else %}
+                        {{ forloop.counter }}
+                      {% endif %}
+                    </td>
+                    <td class="align-middle">{{ student.userprofile.full_name|default:student.username }}</td>
+                    <td class="align-middle"><span class="badge badge-light text-primary px-2">{{ student.email }}</span></td>
+                    <td class="align-middle"><span class="badge badge-success px-2 py-1"><i class="fas fa-check mr-1"></i>{{ student.approved_projects }}</span></td>
+                    <td class="align-middle">
+                      {% if student.badge == 'Gold' %}
+                        <span class="badge badge-warning text-dark px-2 py-1"><i class="fas fa-medal mr-1"></i> Gold</span>
+                      {% elif student.badge == 'Silver' %}
+                        <span class="badge badge-secondary px-2 py-1"><i class="fas fa-star mr-1"></i> Silver</span>
+                      {% elif student.badge == 'Bronze' %}
+                        <span class="badge" style="background:#cd7f32; color:#fff;"><i class="fas fa-star mr-1"></i> Bronze</span>
+                      {% else %}
+                        <span class="badge badge-light text-muted px-2 py-1"><i class="fas fa-user-times mr-1"></i> Unverified</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% empty %}
+                  <tr><td colspan="5" class="text-center text-muted">No student data found.</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .table-success { background: linear-gradient(90deg, #fffbe6 0%, #fffde7 100%) !important; }
+  .table-warning { background: linear-gradient(90deg, #fff8e1 0%, #fffde7 100%) !important; }
+  .table-info { background: linear-gradient(90deg, #e3f2fd 0%, #e1f5fe 100%) !important; }
+  .badge-warning { background-color: #ffc107 !important; }
+  .badge-secondary { background-color: #6c757d !important; }
+  .badge-success { background-color: #28a745 !important; }
+  .badge-primary { background-color: #007bff !important; }
+  .badge-light { background-color: #f8f9fa !important; }
+  .badge-brown { background-color: #cd7f32 !important; color: #fff !important; }
+</style>
+{% endblock %}

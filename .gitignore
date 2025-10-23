@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+*.pyo
+
+# Env
+env/
+venv/
+ENV/
+.venv/
+
+# VS Code
+.vscode/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+media/
+staticfiles/
+
+# Environment variables
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Migrations (optional — if you want clean repo)
+**/migrations/*.py
+!**/migrations/__init__.py
+
+# Pytest cache
+.pytest_cache/

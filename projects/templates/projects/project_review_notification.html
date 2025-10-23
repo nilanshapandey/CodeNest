@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Review Notification</title>
+</head>
+<body>
+    <div style="max-width:480px;margin:0 auto;background:#f4f6f9;border-radius:10px;box-shadow:0 2px 8px #0001;font-family:sans-serif;">
+  <div style="background:#007bff;padding:18px 0 12px 0;border-radius:10px 10px 0 0;text-align:center;">
+    <img src="https://drive.google.com/thumbnail?id=1SNxofk7dFnT2OaMuHWdqNFc1GPF_0fLx&sz=w2000" alt="Code Nest" style="height:48px;margin-bottom:8px;">
+    <h2 style="color:#fff;margin:0;font-weight:600;letter-spacing:1px;">Code Nest</h2>
+  </div>
+
+  <div style="padding:32px 24px 24px 24px;">
+    <h3 style="color:#007bff;margin-top:0;margin-bottom:16px;font-weight:600;">Project Review Update</h3>
+
+    <p style="color:#333;font-size:16px;">Hi <b>{{ name }}</b>,</p>
+
+    <p style="color:#333;font-size:15px;">Your submitted project titled:</p>
+    <div style="background:#fff3cd;border-left:5px solid #007bff;padding:10px 14px;margin:14px 0;font-size:15px;">
+      <b>{{ project_title }}</b>
+    </div>
+
+    <p style="color:#333;font-size:15px;">has been reviewed and marked as:</p>
+
+    {% if status == "Approved" %}
+      <div style="background:#d4edda;color:#155724;padding:12px 16px;border-left:4px solid green;font-weight:600;margin:20px 0;text-align:center;border-radius:6px;">
+        ✅ {{ status }}
+      </div>
+    {% elif status == "Rejected" %}
+      <div style="background:#f8d7da;color:#721c24;padding:12px 16px;border-left:4px solid red;font-weight:600;margin:20px 0;text-align:center;border-radius:6px;">
+        ❌ {{ status }}
+      </div>
+    {% else %}
+      <div style="background:#fff3cd;color:#856404;padding:12px 16px;border-left:4px solid orange;font-weight:600;margin:20px 0;text-align:center;border-radius:6px;">
+        {{ status }}
+      </div>
+    {% endif %}
+
+    {% if review_note %}
+      <p style="margin:20px 0;color:#333;font-size:15px;"><b>Review Note:</b><br>{{ review_note }}</p>
+    {% endif %}
+
+    <p style="color:#555;font-size:15px;">Thank you for your dedication and continued learning on <b>Code Nest</b>.</p>
+
+    <hr style="margin:24px 0;">
+    <p style="color:#888;font-size:13px;text-align:center;">
+      This is an automated message from <b>Code Nest</b>.<br>
+      Need help? Contact <a href="mailto:harshpandeylucifer@gmail.com" style="color:#007bff;">harshpandeylucifer@gmail.com</a>
+    </p>
+
+    <div style="text-align:center;margin-top:18px;">
+      <a href="https://lucifer01430.github.io/Portfolio/" style="color:#007bff;text-decoration:none;font-weight:600;">&copy; 2025 Code Nest</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

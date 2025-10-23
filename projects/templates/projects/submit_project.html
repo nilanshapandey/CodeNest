@@ -1,0 +1,35 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h3 class="mb-3">Submit Project: {{ project.title }}</h3>
+
+    {% if submitted %}
+        <div class="alert alert-info">
+            You've already submitted this project.
+        </div>
+    {% endif %}
+    {% if messages %}
+      {% for message in messages %}
+        <script>
+          document.addEventListener('DOMContentLoaded', function () {
+            Swal.fire({
+              icon: '{{ message.tags|default:"info" }}',
+              title: '{{ message|escapejs }}',
+              showConfirmButton: true,
+              timer: 3500
+            });
+          });
+        </script>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            {{ form.github_link.label_tag }}<br>
+            {{ form.github_link }}
+        </div>
+        <button type="submit" class="btn btn-success">Submit</button>
+    </form>
+</div>
+{% endblock %}

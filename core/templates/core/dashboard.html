@@ -1,0 +1,123 @@
+{% extends 'core/base.html' %}
+{% block title %}Dashboard - Code Nest{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-lg-10 col-md-12 mx-auto">
+    <div class="card card-primary card-outline shadow">
+      <div class="card-header">
+        <h3 class="card-title">
+          Welcome, {{ request.user.email }} <span class="ml-2">🎉</span>
+        </h3>
+      </div>
+      <div class="card-body">
+        <p class="lead">This is your Code Nest dashboard. Start building your skills!</p>
+
+        <!-- 📊 Submission Summary Cards -->
+        <div class="row text-center mb-4">
+          <div class="col-md-3 col-sm-6 mb-3">
+            <a href="{% url 'my_submissions' %}?status=approved" class="text-white">
+              <div class="info-box bg-success clickable-card">
+                <span class="info-box-icon"><i class="fas fa-check-circle"></i></span>
+                <div class="info-box-content">
+                  <span class="info-box-text">Approved</span>
+                  <span class="info-box-number">{{ approved_count }}</span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-3 col-sm-6 mb-3">
+            <a href="{% url 'my_submissions' %}?status=pending" class="text-dark">
+              <div class="info-box bg-warning clickable-card">
+                <span class="info-box-icon"><i class="fas fa-clock"></i></span>
+                <div class="info-box-content">
+                  <span class="info-box-text">Pending</span>
+                  <span class="info-box-number">{{ pending_count }}</span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-3 col-sm-6 mb-3">
+            <a href="{% url 'my_submissions' %}?status=rejected" class="text-white">
+              <div class="info-box bg-danger clickable-card">
+                <span class="info-box-icon"><i class="fas fa-times-circle"></i></span>
+                <div class="info-box-content">
+                  <span class="info-box-text">Rejected</span>
+                  <span class="info-box-number">{{ rejected_count }}</span>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-3 col-sm-6 mb-3">
+            <a href="{% url 'my_submissions' %}" class="text-white">
+              <div class="info-box bg-primary clickable-card">
+                <span class="info-box-icon"><i class="fas fa-upload"></i></span>
+                <div class="info-box-content">
+                  <span class="info-box-text">Total Submitted</span>
+                  <span class="info-box-number">{{ total_projects }}</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- 🚀 Skills and Achievements -->
+        <hr>
+        <div class="row text-center">
+          <div class="col-md-6 mb-3">
+            <div class="info-box bg-secondary">
+              <span class="info-box-icon"><i class="fas fa-graduation-cap"></i></span>
+              <div class="info-box-content">
+                <span class="info-box-text">Skills Unlocked</span>
+                <span class="info-box-number">{{ skills }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <div class="info-box bg-warning">
+              <span class="info-box-icon"><i class="fas fa-trophy"></i></span>
+              <div class="info-box-content">
+                <span class="info-box-text">Achievements</span>
+                <span class="info-box-number">{{ achievements }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 🏅 Badges Section -->
+        <hr>
+        <h5 class="text-primary">Your Badges</h5>
+        <div class="row mt-2">
+          {% if approved_count >= 1 %}
+          <div class="col-auto mb-2">
+            <span class="badge badge-success p-2"><i class="fas fa-star"></i> First Project Completed</span>
+          </div>
+          {% endif %}
+          {% if approved_count >= 5 %}
+          <div class="col-auto mb-2">
+            <span class="badge badge-info p-2"><i class="fas fa-medal"></i> 5 Projects Completed</span>
+          </div>
+          {% endif %}
+          {% if hard_projects_approved >= 3 %}
+          <div class="col-auto mb-2">
+            <span class="badge badge-danger p-2"><i class="fas fa-fire"></i> 3 Hard Projects Mastered</span>
+          </div>
+          {% endif %}
+          {% if skill_levels_mastered %}
+          <div class="col-auto mb-2">
+            <span class="badge badge-warning p-2"><i class="fas fa-layer-group"></i> All Skill Levels Mastered</span>
+          </div>
+          {% endif %}
+          {% if approved_count == 0 %}
+          <div class="col-auto">
+            <span class="badge badge-secondary p-2">No badges earned yet.</span>
+          </div>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<section class="content">
+  <div class="container-fluid mt-3">
+    <div class="card card-outline card-primary shadow-sm">
+      <div class="card-header bg-primary">
+        <h3 class="card-title text-white">
+          <i class="fas fa-info-circle"></i> Query Details
+        </h3>
+      </div>
+      <div class="card-body">
+
+        <div class="row mb-3">
+          <div class="col-sm-2 font-weight-bold"><i class="fas fa-folder-open text-warning"></i> Type:</div>
+          <div class="col-sm-10">{{ query.get_query_type_display }}</div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-sm-2 font-weight-bold"><i class="fas fa-book text-secondary"></i> Subject:</div>
+          <div class="col-sm-10">{{ query.subject }}</div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-sm-2 font-weight-bold"><i class="fas fa-comment-dots text-info"></i> Message:</div>
+          <div class="col-sm-10">{{ query.message }}</div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-sm-2 font-weight-bold"><i class="fas fa-thumbtack text-danger"></i> Status:</div>
+          <div class="col-sm-10">
+            <span class="badge 
+              {% if query.status == 'Pending' %}badge-warning
+              {% elif query.status == 'Resolved' %}badge-success
+              {% elif query.status == 'Rejected' %}badge-danger
+              {% elif query.status == 'In Progress' %}badge-info
+              {% else %}badge-secondary{% endif %}">
+              {{ query.status }}
+            </span>
+          </div>
+        </div>
+
+        {% if query.admin_response %}
+        <hr>
+        <div class="row mb-3">
+          <div class="col-sm-2 font-weight-bold"><i class="fas fa-reply text-primary"></i> Admin Response:</div>
+          <div class="col-sm-10">{{ query.admin_response }}</div>
+        </div>
+        {% endif %}
+
+        <div class="text-right mt-4">
+          <a href="{% url 'submit_query' %}" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left"></i> Back to Queries
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

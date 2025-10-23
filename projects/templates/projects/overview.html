@@ -1,0 +1,86 @@
+{% extends 'core/base.html' %}
+{% block title %}Overview - Code Nest{% endblock %}
+{% block page_title %}📘 Code Nest Overview{% endblock %}
+
+{% block content %}
+<section class="content">
+  <div class="container-fluid mt-4">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="card card-primary card-outline shadow-lg mb-4 animate__animated animate__fadeIn">
+          <div class="card-header bg-gradient-primary text-white d-flex align-items-center">
+            <h3 class="mb-0"><i class="fas fa-feather-alt mr-2"></i>Welcome to <span class="text-warning">Code Nest</span> <span class="ml-2">🚀</span></h3>
+          </div>
+          <div class="card-body">
+            <div class="callout callout-info mb-4">
+              <p class="mb-0"><strong>Code Nest</strong> is a project-based learning platform built to help aspiring developers grow through real-world practice. Whether you're a beginner or an intermediate coder, Code Nest lets you build meaningful mini-projects like <span class="badge badge-info">Meme Generator</span>, <span class="badge badge-success">To-Do List</span>, <span class="badge badge-primary">Weather App</span>, <span class="badge badge-warning text-dark">Quiz App</span>, and more — all designed to boost your skills and confidence.</p>
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-md-6 mb-3 mb-md-0">
+                <div class="callout callout-success h-100">
+                  <h5 class="text-success mb-2"><i class="fas fa-user-astronaut mr-2"></i>Meet the Creator</h5>
+                  <p class="mb-0">Code Nest is crafted and maintained by <a href="https://lucifer01430.github.io/Portfolio/" target="_blank" class="harsh-link"><strong>Harsh Pandey</strong></a> — a passionate full-stack developer and educator who believes in "learning by doing." His mission is to empower students with hands-on skills, real projects, and confidence to build their future in tech.</p>
+                  <div class="mt-2 small text-muted">
+                    <strong>About Harsh Pandey:</strong> A self-driven programmer and community contributor, Harsh has built several open-source tools and tutorials that help thousands of learners. Through platforms like Code Nest, he continues to bridge the gap between theory and real-world development. Explore his <a href="https://lucifer01430.github.io/Portfolio/" target="_blank" class="harsh-link">Portfolio</a> to see more.
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="callout callout-info h-100">
+                  <h5 class="text-info mb-2"><i class="fas fa-lightbulb mr-2"></i>Why Choose Code Nest?</h5>
+                  <ul class="mb-0 pl-3">
+                    <li>Real-world mini-projects with growing difficulty</li>
+                    <li>Admin-reviewed submissions with instant feedback</li>
+                    <li>Earn verifiable <span class="badge badge-success">certificates</span> & <span class="badge badge-warning text-dark">badges</span></li>
+                    <li>Track progress through detailed dashboards</li>
+                    <li>Build a portfolio that actually impresses recruiters</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout callout-warning mb-4">
+              <h5 class="text-warning mb-2"><i class="fas fa-tasks mr-2"></i>What can you do here?</h5>
+              <div class="row">
+                <div class="col-md-6">
+                  <ul class="mb-0 pl-3">
+                    <li><i class="fas fa-list-alt text-primary mr-1"></i>Explore a curated project list</li>
+                    <li><i class="fab fa-github text-dark mr-1"></i>Submit GitHub links for review</li>
+                    <li><i class="fas fa-tasks text-info mr-1"></i>Track project status</li>
+                    <li><i class="fas fa-award text-warning mr-1"></i>Unlock performance badges</li>
+                  </ul>
+                </div>
+                <div class="col-md-6">
+                  <ul class="mb-0 pl-3">
+                    <li><i class="fas fa-certificate text-success mr-1"></i>Download certificates for approved work</li>
+                    <li><i class="fas fa-chart-line text-primary mr-1"></i>View personalized analytics</li>
+                    <li><i class="fas fa-trophy text-warning mr-1"></i>Compete on the <strong>Top Coders</strong> leaderboard</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center mt-4">
+              <p class="text-muted mb-1">Built with <span style="color:#e25555;">&#10084;&#65039;</span> by <a href="https://lucifer01430.github.io/Portfolio/" target="_blank" class="harsh-link"><strong>Harsh Pandey</strong></a></p>
+              <small class="text-muted">Keep building. Keep growing. 🚀</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<style>
+  a.harsh-link {
+    color: #007bff;
+    text-decoration: none;
+    transition: color 0.2s, text-decoration 0.2s;
+  }
+  a.harsh-link:hover {
+    color: #e25555;
+    text-decoration: underline;
+  }
+</style>
+{% endblock %}

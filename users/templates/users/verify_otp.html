@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify OTP | Code Nest</title>
+    <link rel="stylesheet" href="{% static 'plugins/fontawesome-free/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'dist/css/adminlte.min.css' %}">
+    <link rel="stylesheet" href="{% static 'plugins/bootstrap/css/bootstrap.min.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <!-- Favicon -->
+  <link rel="icon" type="image/png" href="{% static 'dist/favicon/favicon-96x96.png' %}" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="{% static 'dist/favicon/favicon.svg' %}" />
+  <link rel="shortcut icon" href="{% static 'dist/favicon/favicon.ico' %}" />
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'dist/favicon/apple-touch-icon.png' %}" />
+  <meta name="apple-mobile-web-app-title" content="Code Nest" />
+  <link rel="manifest" href="{% static 'dist/favicon/site.webmanifest' %}" />
+</head>
+<body class="hold-transition login-page bg-light">
+  <div class="login-box">
+    <div class="card card-primary card-outline shadow-lg animate__animated animate__fadeIn">
+      <div class="card-header text-center bg-gradient-primary text-white">
+        <span class="h1"><i class="fas fa-shield-alt mr-2"></i>Verify OTP</span>
+      </div>
+      <div class="card-body">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-danger text-center py-2 mb-3" style="font-size:1rem;">
+              <i class="fas fa-exclamation-circle mr-1"></i>
+              {% if 'Invalid OTP' in message|stringformat:'s' %}
+                Please enter a valid OTP.
+              {% else %}
+                {{ message }}
+              {% endif %}
+            </div>
+          {% endfor %}
+        {% endif %}
+        <p class="login-box-msg text-muted mb-3"><i class="fas fa-envelope-open-text text-primary mr-1"></i> We've sent a 6-digit OTP to your email. Please enter it below to complete your registration.</p>
+        <form method="POST" autocomplete="off">
+          {% csrf_token %}
+          <div class="input-group mb-3">
+            <input type="text" name="otp" class="form-control form-control-lg text-center" required maxlength="6" minlength="6" pattern="\d{6}" placeholder="Enter 6-digit OTP" autofocus>
+            <div class="input-group-append">
+              <div class="input-group-text bg-white"><i class="fas fa-key text-primary"></i></div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-block btn-primary"><i class="fas fa-check-circle mr-1"></i>Verify & Register</button>
+        </form>
+        <div class="mt-3 text-center">
+          <small class="text-muted">Didn't receive the OTP? <a href="#" class="text-primary" id="resend-otp-link">Resend</a></small>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-3">
+      <a href="/" class="text-secondary"><i class="fas fa-arrow-left mr-1"></i>Back to Home</a>
+    </div>
+  </div>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    $(function() {
+      $('#resend-otp-link').on('click', function(e) {
+        e.preventDefault();
+        var $link = $(this);
+        $link.text('Sending...').addClass('disabled').css('pointer-events', 'none');
+        $.ajax({
+          url: '{% url "resend_otp" %}',
+          method: 'POST',
+          data: {
+            'csrfmiddlewaretoken': '{{ csrf_token }}'
+          },
+          success: function(data) {
+            Swal.fire({
+              icon: 'success',
+              title: 'OTP Sent',
+              text: 'A new OTP has been sent to your email.',
+              timer: 2500,
+              showConfirmButton: false
+            });
+            $link.text('Resend').removeClass('disabled').css('pointer-events', 'auto');
+          },
+          error: function() {
+            Swal.fire({
+              icon: 'error',
+              title: 'Error',
+              text: 'Could not resend OTP. Please try again.',
+              timer: 2500,
+              showConfirmButton: false
+            });
+            $link.text('Resend').removeClass('disabled').css('pointer-events', 'auto');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

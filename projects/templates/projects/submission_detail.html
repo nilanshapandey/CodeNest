@@ -1,0 +1,55 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Submission Details - {{ project.title }}{% endblock %}
+
+{% block content %}
+<section class="content">
+  <div class="container-fluid mt-4">
+    <div class="card card-outline card-primary shadow-sm">
+      <div class="card-header">
+        <h3 class="card-title">Project Submission Details: {{ project.title }}</h3>
+      </div>
+      <div class="card-body">
+        <p><strong>Project Title:</strong> {{ project.title }}</p>
+        <p><strong>Submitted On:</strong> {{ submission.submitted_on|date:"F j, Y - H:i" }}</p>
+        <p><strong>Status:</strong>
+          {% if submission.status == "Pending" %}
+            <span class="badge badge-secondary">Pending</span>
+          {% elif submission.status == "Approved" %}
+            <span class="badge badge-success">Approved</span>
+          {% elif submission.status == "Rejected" %}
+            <span class="badge badge-danger">Rejected</span>
+          {% endif %}
+        </p>
+        <p><strong>GitHub Link:</strong>
+          <a href="{{ submission.github_link }}" target="_blank" class="text-primary">
+            {{ submission.github_link }}
+          </a>
+        </p>
+
+        {% if submission.review_note %}
+        <div class="alert alert-warning">
+          <strong>Review Note:</strong><br>
+          {{ submission.review_note }}
+        </div>
+        {% endif %}
+
+        {% if submission.status == "Approved" %}
+        <div class="mt-3">
+          <a href="{% url 'view_certificate' submission.id %}" target="_blank" class="btn btn-success">
+            <i class="fas fa-certificate mr-1"></i> View Certificate
+          </a>
+        </div>
+        {% elif submission.status == "Rejected" %}
+        <div class="mt-3">
+          <a href="{% url 'submit_project' project.slug %}" class="btn btn-danger">
+            <i class="fas fa-redo mr-1"></i> Resubmit Project
+          </a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
